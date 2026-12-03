@@ -19,6 +19,39 @@ Relation : une série a plusieurs épisodes (One-to-Many) et un épisode apparti
 
 Architecture en couches : Controller (DTO) → Service (interface + implémentation) → Repository → Entity.
 
+## Authentification
+
+Toutes les URL de l'API demandent un jeton JWT, sauf la connexion et Swagger.
+
+1. Se connecter avec `POST /auth/login`, body au format `application/x-www-form-urlencoded` :
+
+| Champ | Exemple |
+|---|---|
+| username | kassim |
+| password | kassim123 |
+
+Réponse `200` :
+
+```json
+{ "access_token": "eyJhbGciOi...", "refresh_token": "eyJhbGciOi..." }
+```
+
+Identifiants incorrects : `401`.
+
+2. Envoyer le jeton dans le header de chaque requête :
+
+```
+Authorization: Bearer <access_token>
+```
+
+Sans jeton ou avec un jeton invalide : `401`. Le jeton est valable 1 heure.
+
+Comptes créés au démarrage : `kassim` / `kassim123` et `alexandra` / `alexandra123`.
+
+## Swagger
+
+Documentation interactive : <http://localhost:8084/swagger-ui.html>. Pour tester les endpoints protégés : se connecter avec `/auth/login`, copier l'`access_token`, puis le coller avec le bouton **Authorize**.
+
 ## Documentation de l'API
 
 URL de base : `http://localhost:8084` (app lancée depuis l'IDE) ou `http://localhost:8080` (app lancée avec Docker Compose).
