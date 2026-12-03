@@ -79,6 +79,9 @@ URL de base : `http://localhost:8084` (app lancée depuis l'IDE) ou `http://loca
 | GET | /series/{id} | aucun | 200, 404 |
 | PUT | /series/{id} | SerieRequest | 200, 400, 404 |
 | DELETE | /series/{id} | aucun | 204, 404 |
+| GET | /series/{id}/infos | aucun | 200, 404 |
+
+`GET /series/{id}/infos` va chercher la série sur l'API publique TVMaze à partir de son titre, et renvoie ses genres, sa date de première diffusion, sa note et son résumé. Réponse `404` si la série n'existe pas dans la base ou sur TVMaze.
 
 ```json
 { "titre": "Dark", "genre": "Science-fiction", "anneeDebut": 2017 }
