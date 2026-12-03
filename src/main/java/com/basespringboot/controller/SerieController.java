@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.basespringboot.dto.SerieInfosResponse;
 
 @RestController
 @RequestMapping("/series")
@@ -49,5 +50,10 @@ public class SerieController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteSerie(@PathVariable("id") Long id) {
         this.serieService.deleteSerie(id);
+    }
+
+    @GetMapping("/{id}/infos")
+    public SerieInfosResponse getSerieInfos(@PathVariable("id") Long id) {
+        return this.serieService.getSerieInfos(id);
     }
 }

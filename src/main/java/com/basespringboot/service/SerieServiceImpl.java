@@ -11,6 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import com.basespringboot.client.TvmazeClient;
+import com.basespringboot.dto.SerieInfosResponse;
+import com.basespringboot.dto.TvmazeShow;
 
 @Service
 @Transactional
@@ -18,6 +21,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class SerieServiceImpl implements SerieService {
 
     private final SerieRepository serieRepository;
+    private final TvmazeClient tvmazeClient;
 
     @Override
     public SerieResponse createSerie(SerieRequest serieRequest) {
@@ -60,6 +64,28 @@ public class SerieServiceImpl implements SerieService {
         this.serieRepository.delete(serieEntity);
     }
 
+        @Override
+    public SerieInfosResponse getSerieInfos(Long id) {
+        SerieEntity serieEntity = this.findSerie(id);
+        TvmazeShow tvmazeShow = this.tvmazeClient.findShow(serieEntity.getTitre());
+        Double note = null;
+        if (tvmazeShow.getRating() != null) {
+            note = tvmazeShow.getRating().getAverage();
+        }
+        String resume = null;
+        if (tvmazeShow.getSummary() != null) {
+            resume = tvmazeShow.getSummary().replaceAll("<[^>]*>", "");
+        }
+        return new SerieInfosResponse(
+                serieEntity.getId(),
+                serieEntity.getTitre(),
+                tvmazeShow.getGenres(),
+                tvmazeShow.getPremiered(),
+                note,
+                resume
+        );
+    }
+    
     private SerieEntity findSerie(Long id) {
         return this.serieRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Serie introuvable"));
