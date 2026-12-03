@@ -1,0 +1,22 @@
+info:
+  name: Supprimer une série
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:8084/series/{{serieId}}
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

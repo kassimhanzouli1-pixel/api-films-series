@@ -1,0 +1,32 @@
+info:
+  name: Modifier un épisode
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: http://localhost:8084/episodes/{{episodeId}}
+  body:
+    type: json
+    data: |-
+      {
+        "titre": "Secrets (modifié)",
+        "numeroSaison": 1,
+        "numeroEpisode": 1,
+        "dureeMinutes": 52,
+        "serieId": {{serieId}}
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

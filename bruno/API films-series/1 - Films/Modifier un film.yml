@@ -1,0 +1,31 @@
+info:
+  name: Modifier un film
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8084/films/{{filmId}}
+  body:
+    type: json
+    data: |-
+      {
+        "titre": "Inception (Modifié)",
+        "genre": "Science-fiction",
+        "anneeSortie": 2010,
+        "dureeMinutes": 148
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

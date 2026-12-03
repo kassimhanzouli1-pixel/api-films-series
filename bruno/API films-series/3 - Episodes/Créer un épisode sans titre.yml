@@ -1,0 +1,29 @@
+info:
+  name: Créer un épisode sans titre
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://localhost:8084/episodes
+  body:
+    type: json
+    data: |-
+      {
+        "titre": "",
+        "serieId": {{serieId}}
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

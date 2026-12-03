@@ -1,0 +1,22 @@
+info:
+  name: Supprimer un épisode
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: http://localhost:8084/episodes/{{episodeId}}
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
