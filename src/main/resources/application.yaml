@@ -19,3 +19,6 @@ spring:
       hibernate:
         format_sql: true
     open-in-view: false
+
+jwt:
+  secret: une-cle-secrete-de-test-tres-longue-pour-api-films-series
