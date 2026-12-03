@@ -1,7 +1,7 @@
 info:
   name: 2 - Series
   type: folder
-  seq: 2
+  seq: 3
 
 request:
   auth: inherit

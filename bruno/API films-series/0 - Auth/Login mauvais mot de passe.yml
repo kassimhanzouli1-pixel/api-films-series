@@ -1,0 +1,28 @@
+info:
+  name: Login mauvais mot de passe
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8084/auth/login
+  body:
+    type: form-urlencoded
+    data:
+      - name: username
+        value: alexandra
+      - name: password
+        value: faux
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
